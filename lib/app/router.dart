@@ -30,11 +30,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
             routes: [
               GoRoute(
-                path: 'demo/tasks',
+                path: ':projectId/tasks',
                 name: AppRoute.tasks.name,
                 pageBuilder: (context, state) => AppTransitions.buildPage(
                   state: state,
-                  child: const TasksScreen(projectId: 'demo-project'),
+                  child: TasksScreen(
+                    projectId: state.pathParameters['projectId'] ?? '',
+                  ),
                 ),
               ),
             ],
@@ -63,7 +65,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 enum AppRoute {
   projects(name: 'projects', path: '/projects'),
-  tasks(name: 'tasks', path: '/projects/demo/tasks'),
+  tasks(name: 'tasks', path: '/projects/:projectId/tasks'),
   templates(name: 'templates', path: '/templates'),
   settings(name: 'settings', path: '/settings');
 
